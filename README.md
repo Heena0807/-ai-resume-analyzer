@@ -11,6 +11,38 @@ An AI-powered web application that analyzes resumes against job descriptions, pr
 - **AI-Powered Insights** — Generates personalized feedback, improvement suggestions, interview questions, and a learning roadmap using LLMs
 - **Downloadable Report** — Export the full analysis as a text file
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/home.png" alt="Home - Upload Resume & Job Description" width="700"/>
+  <br><em>Upload your resume and paste the job description</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/ATS score.png" alt="ATS Score & Skill Breakdown" width="700"/>
+  <br><em>ATS score with matched, missing, and bonus skills</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/resume_quality(1).png" alt="Resume Quality" width="700"/>
+  <br><em>Resume quality evaluation and section analysis</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/resume_quality(2).png" alt="Keyword Density" width="700"/>
+  <br><em>Keyword density analysis and coverage gaps</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/ai_insight(1).png" alt="AI Insights - Feedback" width="700"/>
+  <br><em>LLM-generated feedback and improvement suggestions</em>
+</p>
+
+<p align="center">
+  <img src="screenshots/ai_insight(2).png" alt="AI Insights - Roadmap" width="700"/>
+  <br><em>Learning roadmap and interview questions</em>
+</p>
+
 ## Tech Stack
 
 - **Python** — Core language
