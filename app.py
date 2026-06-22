@@ -9,7 +9,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from pdf_extractor import extract_text_from_pdf
-from skill_matcher import extract_skills, calculate_ats_score
+from skill_extractor import extract_skills_nlp, calculate_ats_score_nlp, get_skill_categories
 from gemini_analyzer import configure_apis, analyze_resume
 from resume_quality import analyze_resume_quality, analyze_keyword_density
 
@@ -340,16 +340,16 @@ if analyze_clicked:
             st.error(f"Error reading PDF: {e}")
             st.stop()
 
-    # ── Skills & ATS Score ──
-    with st.spinner("🔍 Analyzing skills..."):
-        resume_skills = extract_skills(resume_text)
-        job_skills = extract_skills(job_description)
+    # ── Skills & ATS Score (spaCy NLP) ──
+    with st.spinner("🧠 Analyzing skills with NLP..."):
+        resume_skills = extract_skills_nlp(resume_text)
+        job_skills = extract_skills_nlp(job_description)
 
-    ats_result = calculate_ats_score(resume_skills, job_skills)
+    ats_result = calculate_ats_score_nlp(resume_skills, job_skills)
     ats_score = ats_result["score"]
     matched_skills = ats_result["matched_skills"]
     missing_skills = ats_result["missing_skills"]
-    extra_skills = ats_result["extra_skills"]
+    extra_skills = ats_result["additional_skills"]
 
     # ── Resume Quality Analysis ──
     with st.spinner("📊 Checking resume quality..."):
@@ -432,6 +432,18 @@ if analyze_clicked:
             st.markdown("#### 💡 Bonus Skills in Your Resume")
             badges = "".join(f'<span class="skill-badge-extra">{s}</span>' for s in extra_skills)
             st.markdown(f'<div>{badges}</div>', unsafe_allow_html=True)
+
+        # ── Categorized Skills View ──
+        st.markdown("")
+        st.markdown("#### 📂 Skills by Category")
+        resume_categories = get_skill_categories(resume_skills)
+        if resume_categories:
+            for cat_name, cat_skills in resume_categories.items():
+                badges = "".join(f'<span class="skill-badge-match">{s}</span>' for s in cat_skills)
+                st.markdown(f"**{cat_name}:** ")
+                st.markdown(f'<div>{badges}</div>', unsafe_allow_html=True)
+        else:
+            st.info("No categorized skills detected.")
 
     # ──────────────────────────────────────────
     # TAB 2: Resume Quality Check
