@@ -88,8 +88,8 @@ resume_analyzer/
 
 ```bash
 # Clone the repository
-git clone https://github.com/Heena0807/resume_analyzer.git
-cd resume_analyzer
+git clone https://github.com/Heena0807/-ai-resume-analyzer.git
+cd -ai-resume-analyzer
 
 # Install dependencies
 pip install -r requirements.txt
